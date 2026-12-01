@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { SafeAreaListener } from 'react-native-safe-area-context';
 import { Uniwind } from 'uniwind';
 import { DesktopSidebar } from '@/components/DesktopSidebar';
+import { ClosureNotice } from '@/components/ClosureNotice';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
@@ -83,6 +84,7 @@ export default function RootLayout() {
           <StatusBar style="light" />
           <UpdatePrompt />
           <AppShell />
+          <ClosureNotice />
         </SafeAreaListener>
       </AuthProvider>
     </QueryClientProvider>

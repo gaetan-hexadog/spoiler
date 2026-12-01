@@ -129,8 +129,7 @@ export default function SettingsScreen() {
       if (!notificationsAvailable) {
         openSheet({
           title: 'Indisponible ici',
-          message:
-            "Les notifications nécessitent l'app installée (APK Android).",
+          message: "Les notifications nécessitent l'app installée.",
           actions: [{ label: 'OK', onPress: () => {} }],
         });
         return;
@@ -164,13 +163,9 @@ export default function SettingsScreen() {
       ],
     });
 
-  // Sauvegarde JSON (Pro) : partage vers Drive/Files, téléchargement sur web.
+  // Export JSON : partage vers Drive/Files, téléchargement sur web.
   const [backingUp, setBackingUp] = useState(false);
   const backupData = async () => {
-    if (!isPro) {
-      router.push('/pro');
-      return;
-    }
     if (backingUp) return;
     setBackingUp(true);
     try {
@@ -373,7 +368,6 @@ export default function SettingsScreen() {
             backingUp ? 'Préparation…' : 'Export JSON — vers Drive, Files…'
           }
           onPress={backupData}
-          right={proBadge}
         />
       </View>
     </View>

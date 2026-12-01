@@ -50,12 +50,17 @@ npm install --legacy-peer-deps
 npm start              # scanne le QR code avec Expo Go sur Android
 ```
 
-Pour un APK installable :
+Pour générer un APK interne (non publié sur le site) :
 
 ```bash
 npm install -g eas-cli
 eas build --platform android --profile preview
 ```
+
+Pour exclure le compte propriétaire de l'avertissement et du blocage de
+fermeture, renseigne `EXPO_PUBLIC_OWNER_USER_ID` avec son UUID Supabase dans
+`.env.local` et dans chaque environnement EAS utilisé (`production` et
+`preview`) pour les builds ou mises à jour distribués.
 
 ## Import TV Time
 
@@ -70,7 +75,7 @@ fin pour un ajout manuel.
 
 ```
 app/                    # routes expo-router
-  (auth)/               # login / signup
+  (auth)/               # connexion / inscription fermée
   (tabs)/               # 5 onglets : séries, calendrier, découvrir, films, profil
   show/[id].tsx         # détail série + saisons/épisodes
   movie/[id].tsx        # détail film
