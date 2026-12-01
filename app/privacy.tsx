@@ -7,8 +7,9 @@ import { colors } from '@/lib/theme';
 
 /**
  * Politique de confidentialité — page statique, accessible connecté (Paramètres)
- * comme déconnecté (écran d'inscription). Sert aussi d'URL publique via le build
- * web (Netlify) : https://<domaine>/privacy — à renseigner dans les fiches store.
+ * comme déconnecté (page de fermeture des inscriptions). Sert aussi d'URL
+ * publique via le build web (Netlify) : https://<domaine>/privacy — à renseigner
+ * dans les fiches store.
  *
  * ⚠️ Modèle à faire relire ; remplace l'email de contact et l'entité juridique.
  */
@@ -31,8 +32,8 @@ function P({ children }: { children: React.ReactNode }) {
 export default function PrivacyScreen() {
   const router = useRouter();
   // Sortie garantie même sans historique (accès direct par URL, ou depuis
-  // signup après un refresh) : back si possible, sinon retour à l'accueil
-  // (qui redirige vers /login si déconnecté).
+  // la route /signup après un rafraîchissement) : back si possible, sinon retour
+  // à l'accueil (qui redirige vers /login si déconnecté).
   const goBack = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/');

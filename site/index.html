@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopcornLog — Ton carnet de séries et de films</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0D1321">
+<style>
+  :root{
+    --ink:#0D1321; --ink-2:#080C17; --card:#151D2E; --card-2:#1A2336;
+    --line:#26314C; --line-2:#39466A;
+    --fg:#F6F8FC; --muted:#98A2B8; --muted-2:#657089;
+    --pop:#FFD449; --pop-2:#FFE38A; --pop-ink:#1B1405;
+    --green:#54CE96; --radius:16px; --maxw:1140px; --logo:url('data:image/png;base64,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');
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,"Cascadia Code",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--fg);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--pop)}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.02em;
+    line-height:1.08;text-wrap:balance}
+  .sub{color:var(--muted);font-size:1.05rem;max-width:52ch;text-wrap:pretty}
+
+  /* HEADER */
+  .site-header{position:sticky;top:0;z-index:100}
+  .closure-banner{background:var(--pop);color:var(--pop-ink)}
+  .closure-banner .wrap{min-height:56px;display:flex;align-items:center;
+    justify-content:center;gap:18px;padding-top:10px;padding-bottom:10px}
+  .closure-banner__message{font-size:.9rem;font-weight:650;line-height:1.4;text-align:center}
+  .closure-banner__action{display:inline-flex;align-items:center;justify-content:center;
+    flex:none;padding:7px 13px;border:1px solid rgba(27,20,5,.38);border-radius:999px;
+    font-size:.82rem;font-weight:800;white-space:nowrap;transition:background .2s}
+  .closure-banner__action:hover{background:rgba(27,20,5,.08)}
+  nav{position:relative;z-index:auto;background:rgba(13,19,33,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.06rem}
+  .brand svg{width:26px;height:26px;flex:none}
+  .mark{width:27px;height:27px;flex:none;background:var(--logo) center/contain no-repeat}
+  footer .brand .mark{width:24px;height:24px}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a:not(.btn){color:var(--muted);font-size:.93rem;font-weight:500;transition:color .2s}
+  .nav-links a:not(.btn):hover{color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;
+    padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);
+    transition:transform .15s ease,background .2s,border-color .2s;white-space:nowrap}
+  .btn:hover{border-color:var(--pop);transform:translateY(-1px)}
+  .btn-pop{background:var(--pop);color:var(--pop-ink);border-color:var(--pop)}
+  .btn-pop:hover{background:var(--pop-2);border-color:var(--pop-2)}
+  @media(max-width:720px){
+    .nav-links a:not(.btn){display:none}
+    .closure-banner .wrap{align-items:flex-start;flex-direction:column;gap:8px;
+      padding-top:11px;padding-bottom:11px}
+    .closure-banner__message{text-align:left;font-size:.82rem}
+    .closure-banner__action{padding:6px 11px;font-size:.78rem}
+  }
+
+  /* HERO */
+  .hero{position:relative;padding:clamp(48px,8vw,96px) 0 40px}
+  .glow{position:absolute;right:-8%;top:4%;width:640px;height:640px;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,212,73,.16),rgba(255,212,73,0) 62%);
+    filter:blur(6px);z-index:0}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:52px;align-items:center}
+  .hero-copy>*{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero-copy>*:nth-child(1){animation-delay:.05s}
+  .hero-copy>*:nth-child(2){animation-delay:.14s}
+  .hero-copy>*:nth-child(3){animation-delay:.23s}
+  .hero-copy>*:nth-child(4){animation-delay:.32s}
+  .hero-copy>*:nth-child(5){animation-delay:.41s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:800;letter-spacing:-.035em;
+    line-height:1.02;margin:18px 0 20px;text-wrap:balance}
+  h1 .hl{color:var(--pop)}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .cta-row .btn{padding:14px 24px;font-size:1rem}
+  .undernote{margin-top:16px;font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;
+    color:var(--muted)}
+  /* PHONE MOCKUP — deux écrans */
+  .stage{position:relative;width:432px;height:600px;justify-self:center;animation:float 6.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .phone{position:absolute;width:286px;aspect-ratio:286/592;border-radius:40px;background:var(--ink-2);
+    border:9px solid #04060D;box-shadow:0 40px 90px -34px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05);padding:11px}
+  .phone.back{left:0;top:28px;transform:scale(.82) rotate(-5deg);transform-origin:top left;z-index:1;
+    opacity:.94;animation:rise .8s .15s both}
+  .phone.main{right:0;top:0;z-index:2}
+  .scr{position:absolute;inset:11px;border-radius:30px;overflow:hidden;background:var(--ink);display:flex;flex-direction:column}
+  .scr-topbar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 13px;z-index:5;pointer-events:none}
+  .dot{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+  .dot.y{background:var(--pop);border-color:var(--pop)}
+
+  .lib{flex:1;display:flex;flex-direction:column;gap:9px;padding:32px 11px 0}
+  .lib-title{font-size:1.02rem;font-weight:800;letter-spacing:-.02em}
+  .chips{display:flex;gap:6px;margin-top:7px}
+  .chip{font-size:.55rem;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--card-2);
+    color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .chip.on{background:var(--pop);color:var(--pop-ink);border-color:var(--pop)}
+  .upnext{display:flex;align-items:center;gap:9px;background:linear-gradient(150deg,#243354,#161e30);
+    border:1px solid var(--line);border-radius:13px;padding:8px 9px}
+  .upnext .thumb{width:33px;height:47px;border-radius:6px;background:var(--g);flex:none}
+  .unmeta{flex:1;min-width:0}
+  .unlabel{font-family:var(--mono);font-size:.45rem;letter-spacing:.14em;color:var(--pop)}
+  .untitle{font-size:.74rem;font-weight:800;margin-top:1px}
+  .unsub{font-size:.57rem;color:var(--muted)}
+  .unplay{width:25px;height:25px;border-radius:50%;background:var(--pop);flex:none;display:flex;align-items:center;justify-content:center}
+  .unplay svg{width:11px;height:11px;color:var(--pop-ink)}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:1px}
+  .pcard{display:flex;flex-direction:column;gap:5px}
+  .poster{aspect-ratio:2/3;border-radius:8px;background:var(--g);position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:7px}
+  .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 52%)}
+  .poster b{position:relative;z-index:1;font-size:.62rem;font-weight:800;line-height:1.1;color:#fff}
+  .prog{height:4px;border-radius:3px;background:var(--card-2);overflow:hidden}
+  .prog i{display:block;height:100%;border-radius:3px;background:var(--pop)}
+  .uj{font-size:.5rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:3px}
+  .uj svg{width:10px;height:10px}
+
+  .bilan{flex:1;display:flex;flex-direction:column;gap:9px;padding:32px 11px 0}
+  .bilan-title{font-size:.9rem;font-weight:800}
+  .devant{background:linear-gradient(150deg,#2a2418,#182034);border-radius:13px;padding:12px 13px}
+  .devant .lbl{font-family:var(--mono);font-size:.45rem;letter-spacing:.16em;color:var(--muted)}
+  .devant .big{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .devant .big b{color:var(--pop)}
+  .devant .big span{font-size:.6rem;color:var(--muted);font-weight:600}
+  .genre{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+  .genre h5{font-size:.58rem;font-weight:700;margin-bottom:9px}
+  .grow{display:flex;flex-direction:column;gap:7px}
+  .grow .row{display:flex;align-items:center;gap:8px}
+  .grow .row span{font-size:.46rem;color:var(--muted);width:40px;flex:none}
+  .grow .bar{flex:1;height:5px;border-radius:4px;background:var(--card-2);overflow:hidden}
+  .grow .bar i{display:block;height:100%;width:var(--w);border-radius:4px;
+    background:linear-gradient(90deg,var(--pop),var(--pop-2));
+    transform-origin:left;animation:barGrow 1.1s .6s cubic-bezier(.2,.85,.25,1) both}
+  @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .float-card{position:absolute;left:-6px;bottom:44px;width:206px;background:rgba(21,29,46,.94);
+    backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:14px;padding:11px 13px;
+    display:flex;gap:10px;align-items:center;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);z-index:4;animation:rise .7s .7s both}
+  .float-card .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,212,73,.14);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .float-card .ic svg{width:19px;height:19px;color:var(--pop)}
+  .float-card b{font-size:.78rem;display:block}
+  .float-card small{font-size:.66rem;color:var(--muted)}
+
+  /* COMPAT BAND */
+  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--ink-2);padding:26px 0}
+  .band .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:center}
+  .band .grp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+  .band .cap{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .pill{padding:6px 14px;border:1px solid var(--line-2);border-radius:999px;font-size:.84rem;
+    font-weight:600;color:#C7CEDC}
+  .sep{width:1px;height:26px;background:var(--line);}
+  @media(max-width:760px){.sep{display:none}}
+
+  /* SECTIONS */
+  section.blk{padding:clamp(56px,9vw,104px) 0}
+  .head{max-width:60ch;margin-bottom:44px}
+  .head h2{margin:12px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;transition:transform .2s ease,border-color .2s}
+  .feat:hover{transform:translateY(-4px);border-color:var(--line-2)}
+  .feat .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,212,73,.12);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .feat .ic svg{width:23px;height:23px;color:var(--pop)}
+  .feat h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+  .feat p{color:var(--muted);font-size:.95rem}
+
+  /* PRICING */
+  .price-wrap{background:var(--ink-2)}
+  .prices{display:grid;grid-template-columns:1.1fr 2fr;gap:16px;align-items:stretch}
+  @media(max-width:860px){.prices{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;
+    display:flex;flex-direction:column}
+  .card.free{border-color:var(--line-2)}
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .amount{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}
+  .amount span{font-size:1rem;color:var(--muted);font-weight:600}
+  .li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:#D2D8E4;margin-top:11px}
+  .li svg{width:17px;height:17px;color:var(--green);flex:none;margin-top:3px}
+  .li.pop svg{color:var(--pop)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  @media(max-width:560px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:15px 14px;background:var(--card-2);position:relative}
+  .plan.best{border:2px solid var(--pop);background:rgba(255,212,73,.06)}
+  .plan .badge{position:absolute;top:-10px;left:14px;background:var(--pop);color:var(--pop-ink);
+    font-size:.58rem;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
+  .plan .pn{font-size:.82rem;color:var(--muted);font-weight:600}
+  .plan .pp{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-top:3px}
+  .plan .pu{font-size:.72rem;color:var(--muted)}
+  .pro-card{background:linear-gradient(165deg,#1b2440,#141b2c);border:1px solid var(--line-2)}
+  .pro-feats{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+  @media(max-width:560px){.pro-feats{grid-template-columns:1fr}}
+
+  /* FINAL CTA */
+  .final{text-align:center;padding:clamp(64px,10vw,120px) 0}
+  .final .glow2{position:absolute;left:50%;transform:translateX(-50%);width:700px;height:400px;
+    margin-top:-60px;background:radial-gradient(ellipse,rgba(255,212,73,.14),rgba(255,212,73,0) 65%);
+    pointer-events:none}
+  .final .wrap{position:relative}
+  .final h2{margin-bottom:16px}
+  .final .sub{margin:0 auto}
+  .final .cta-row{justify-content:center}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted)}
+  footer .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:28px}
+  footer .fl{display:flex;gap:26px;flex-wrap:wrap}
+  footer .fl a{color:var(--muted);font-size:.9rem;transition:color .2s}
+  footer .fl a:hover{color:var(--fg)}
+  footer .legal{font-size:.78rem;line-height:1.7;max-width:66ch;color:var(--muted-2,#647089)}
+  .divider{height:1px;background:var(--line);margin:24px 0}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:8px}
+    .stage{width:286px;height:592px;margin:40px auto 0;order:2}
+    .phone.back{display:none}
+    .phone.main{position:relative;right:auto;top:auto}
+    .float-card{left:auto;right:-8px;bottom:34px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .hero-copy>*{opacity:1;transform:none}
+    .grow .bar i{transform:none}
+    .phone.back{opacity:.94}
+  }
+.lang-select{background:var(--card-2);color:var(--fg);border:1px solid var(--line-2);border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;padding:7px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .2s}.lang-select:hover{border-color:var(--pop)}
+@media(max-width:720px){.nav-support{display:none}}
+.phone .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+</style>
+</head>
+<body>
+
+
+<a href="#" aria-hidden="true" style="position:absolute;left:-9999px">Aller au contenu</a>
+
+<div class="site-header">
+  <div class="closure-banner" role="region" aria-label="Fermeture de PopcornLog">
+    <div class="wrap">
+      <p class="closure-banner__message" data-i18n="closure_notice">PopcornLog fermera le 31 décembre 2026 à minuit. Pense à exporter tes données avant cette date.</p>
+      <a href="https://app.popcornlog.tv/settings" data-link="web" class="closure-banner__action" data-i18n="closure_export">Exporter mes données →</a>
+    </div>
+  </div>
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" role="img" aria-label="Logo PopcornLog"></span>
+      PopcornLog
+    </div>
+    <div class="nav-links">
+      <select id="langSel" class="lang-select" aria-label="Language / Langue"><option value="fr">FR</option><option value="en">EN</option><option value="de">DE</option><option value="es">ES</option></select>
+      <a data-i18n="nav_features" href="#features">Fonctionnalités</a>
+      <a data-i18n="nav_pricing" href="#pricing">Tarifs</a>
+      <a data-i18n="nav_web" href="https://app.popcornlog.tv" data-link="web">App web</a>
+      <a href="https://ko-fi.com/popcornlog" target="_blank" rel="noopener" class="btn nav-support"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1.5" x2="6" y2="4"/><line x1="10" y1="1.5" x2="10" y2="4"/><line x1="14" y1="1.5" x2="14" y2="4"/></svg><span data-i18n="nav_support">Soutenir</span></a>
+    </div>
+  </div>
+</nav>
+</div>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p data-i18n="hero_eyebrow" class="eyebrow">Le successeur de TV Time</p>
+      <h1 data-i18n-html="hero_h1">Chaque série, chaque film, un seul <span class="hl">carnet</span>.</h1>
+      <p data-i18n="hero_sub" class="sub">PopcornLog suit automatiquement ce que tu regardes, t'annonce les prochaines diffusions et transforme tes soirées en statistiques. Importe tout ton historique TV Time et Netflix en un clic.</p>
+      <div class="cta-row">
+        <a href="https://app.popcornlog.tv" data-link="web" class="btn"><span data-i18n="cta_web">Ouvrir l'app web →</span></a>
+      </div>
+      <p data-i18n-html="hero_note" class="undernote">Gratuit, sans pub · Android &amp; web · Import TV&nbsp;Time + Netflix</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone back" aria-hidden="true"><div class="scr"><img class="shot" data-shot="back" src="shots/fr/back.jpg" alt="PopcornLog"></div></div>
+
+      <div class="phone main"><div class="scr"><img class="shot" data-shot="main" src="shots/fr/main.jpg" alt="PopcornLog"></div></div>
+
+      <div class="float-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div>
+          <b>The Agency · S02E05</b>
+          <small data-i18n="m_float_sub">Nouvel épisode dispo ce soir</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div class="grp"><span data-i18n="band_history" class="cap">Reprend ton historique</span>
+      <span class="pill">TV Time</span><span class="pill">Netflix</span></div>
+    <div class="sep"></div>
+    <div class="grp"><span data-i18n="band_scrobble" class="cap">Scrobble depuis</span>
+      <span class="pill">Plex</span><span class="pill">Jellyfin</span><span class="pill">Kodi</span></div>
+    <div class="sep"></div>
+    <div class="grp"><span data-i18n="band_meta" class="cap">Métadonnées</span>
+      <span class="pill">TMDB</span></div>
+  </div>
+</div>
+
+<section class="blk" id="features">
+  <div class="wrap">
+    <div class="head">
+      <p data-i18n="feat_eyebrow" class="eyebrow">Ce que ça fait pour toi</p>
+      <h2 data-i18n="feat_h2">Le suivi sans la corvée du suivi.</h2>
+      <p data-i18n="feat_sub" class="sub">Tu regardes, PopcornLog note. Les statuts se déduisent seuls, les stats se remplissent toutes seules.</p>
+    </div>
+    <div class="grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3 data-i18n="f1_h">Suivi automatique</h3>
+        <p data-i18n="f1_p">« En cours », « À jour », « Terminée » : les statuts se déduisent de ce que tu coches. Zéro gestion manuelle.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+        <h3 data-i18n="f2_h">Calendrier des diffusions</h3>
+        <p data-i18n="f2_p">Sache toujours quel épisode arrive, et quand. Rappels locaux le jour de la diffusion.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3 data-i18n="f3_h">Bilan &amp; statistiques</h3>
+        <p data-i18n="f3_p">Temps d'écran, temps par genre, records, heatmap annuelle de ton activité. Ta vie de spectateur, en chiffres.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <h3 data-i18n="f4_h">Scrobbling média</h3>
+        <p data-i18n="f4_p">Plex, Jellyfin, Kodi : tout ce que tu termines sur ton serveur est marqué vu ici, automatiquement.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+        <h3 data-i18n="f5_h">Import en un clic</h3>
+        <p data-i18n="f5_p">Ton historique TV Time et Netflix repris intégralement, retrouvé sur TMDB, sans une seule ressaisie.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="14" y="9" width="8" height="11" rx="1.5"/><path d="M6 18h4"/></svg></div>
+        <h3 data-i18n="f6_h">Partout, synchronisé</h3>
+        <p data-i18n="f6_p">Android et web : la même bibliothèque, la même progression, en temps réel sur tous tes écrans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="price-wrap">
+<section class="blk" id="pricing">
+  <div class="wrap">
+    <div class="head" style="max-width:60ch;margin:0 auto 40px;text-align:center">
+      <p class="eyebrow" data-i18n="free_eyebrow">Gratuit</p>
+      <h2 data-i18n="free_h2" style="margin:12px 0 14px">Gratuit. Pour de vrai.</h2>
+      <p class="sub" data-i18n="free_sub" style="margin:0 auto">Toutes les fonctionnalités, pour tout le monde. Pas de version Pro, pas d'abonnement, pas de pub. PopcornLog vit grâce à celles et ceux qui offrent un café.</p>
+    </div>
+    <div class="card" style="max-width:600px;margin:0 auto">
+      <div style="display:flex;align-items:baseline;gap:12px;justify-content:center;flex-wrap:wrap">
+        <div class="amount" style="margin:0">0 €</div>
+        <span class="tag" data-i18n="free_desc">Tout est inclus, sans limite.</span>
+      </div>
+      <div class="pro-feats" style="margin-top:20px">
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pf1">Séries &amp; films, statuts auto</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="f2_h">Calendrier des diffusions</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pp1">Statistiques avancées</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pp2">Historique + heatmap</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pp4">Listes personnalisées</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pp3">Scrobbling Plex · Jellyfin · Kodi</span></div>
+      </div>
+      <div style="margin-top:24px;text-align:center">
+        <a href="https://ko-fi.com/popcornlog" target="_blank" rel="noopener" class="btn btn-pop" style="padding:14px 26px"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1.5" x2="6" y2="4"/><line x1="10" y1="1.5" x2="10" y2="4"/><line x1="14" y1="1.5" x2="14" y2="4"/></svg><span data-i18n="free_cta">M'offrir un café</span></a>
+        <p class="undernote" data-i18n="free_note" style="margin-top:14px">Don libre et optionnel — il ne débloque rien, il aide juste à payer les serveurs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="final">
+  <div class="glow2"></div>
+  <div class="wrap">
+    <p data-i18n="final_eyebrow" class="eyebrow">TV Time ferme. Ton historique, non.</p>
+    <h2 data-i18n="final_h2">Reprends là où tu t'es arrêté.</h2>
+    <p data-i18n="final_sub" class="sub">Importe tes années de visionnage et continue, sur un carnet qui t'appartient vraiment.</p>
+    <div class="cta-row">
+      <a href="https://app.popcornlog.tv" data-link="web" class="btn" style="padding:14px 24px;font-size:1rem"><span data-i18n="cta_web">Ouvrir l'app web →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand" style="font-size:1rem">
+        <span class="mark" role="img" aria-label="Logo PopcornLog"></span>
+        PopcornLog
+      </div>
+      <div class="fl">
+        <a data-i18n="nav_features" href="#features">Fonctionnalités</a>
+        <a data-i18n="nav_pricing" href="#pricing">Tarifs</a>
+        <a data-i18n="foot_privacy" href="/privacy" data-link="privacy">Confidentialité</a>
+        <a data-i18n="nav_web" href="https://app.popcornlog.tv" data-link="web">App web</a>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p data-i18n-html="foot_legal" class="legal">Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. Disponibilités de streaming fournies par JustWatch. PopcornLog n'est affilié ni à TV&nbsp;Time, ni à Netflix, ni à Plex, Jellyfin ou Kodi — ces marques appartiennent à leurs propriétaires respectifs. © 2026 PopcornLog.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var T={"__title":{"fr":"PopcornLog — Ton carnet de séries et de films","en":"PopcornLog — Your TV & movie logbook","de":"PopcornLog — Dein Serien- und Filmtagebuch","es":"PopcornLog — Tu diario de series y películas"},"nav_features":{"fr":"Fonctionnalités","en":"Features","de":"Funktionen","es":"Funciones"},"nav_pricing":{"fr":"Gratuit","en":"Free","de":"Kostenlos","es":"Gratis"},"nav_web":{"fr":"App web","en":"Web app","de":"Web-App","es":"App web"},"hero_eyebrow":{"fr":"Le successeur de TV Time","en":"The successor to TV Time","de":"Der Nachfolger von TV Time","es":"El sucesor de TV Time"},"hero_h1":{"fr":"Chaque série, chaque film, un seul <span class=\"hl\">carnet</span>.","en":"Every show, every movie, one <span class=\"hl\">logbook</span>.","de":"Jede Serie, jeder Film, ein <span class=\"hl\">Tagebuch</span>.","es":"Cada serie, cada película, un solo <span class=\"hl\">diario</span>."},"hero_sub":{"fr":"PopcornLog suit automatiquement ce que tu regardes, t'annonce les prochaines diffusions et transforme tes soirées en statistiques. Importe tout ton historique TV Time et Netflix en un clic.","en":"PopcornLog automatically tracks what you watch, tells you what airs next and turns your evenings into stats. Import your whole TV Time and Netflix history in one click.","de":"PopcornLog verfolgt automatisch, was du schaust, kündigt neue Folgen an und verwandelt deine Abende in Statistiken. Importiere deinen gesamten TV-Time- und Netflix-Verlauf mit einem Klick.","es":"PopcornLog registra automáticamente lo que ves, te avisa de los próximos estrenos y convierte tus noches en estadísticas. Importa todo tu historial de TV Time y Netflix con un clic."},"cta_web":{"fr":"Ouvrir l'app web →","en":"Open the web app →","de":"Web-App öffnen →","es":"Abrir la app web →"},"hero_note":{"fr":"Gratuit, sans pub · Android &amp; web · Import TV&nbsp;Time, Netflix, Trakt…","en":"Free, no ads · Android &amp; web · Import TV&nbsp;Time, Netflix, Trakt…","de":"Gratis, werbefrei · Android &amp; Web · Import TV&nbsp;Time, Netflix, Trakt…","es":"Gratis, sin anuncios · Android &amp; web · Importa TV&nbsp;Time, Netflix, Trakt…"},"m_bilan":{"fr":"Mon bilan","en":"My year","de":"Mein Rückblick","es":"Mi resumen"},"m_screen_label":{"fr":"DEVANT L'ÉCRAN · 2026","en":"ON SCREEN · 2026","de":"VOR DEM BILDSCHIRM · 2026","es":"FRENTE A LA PANTALLA · 2026"},"m_bilan_big":{"fr":"<b>550</b> j <b>11</b> h <span>· ~18 mois</span>","en":"<b>550</b> d <b>11</b> h <span>· ~18 months</span>","de":"<b>550</b> T <b>11</b> Std <span>· ~18 Monate</span>","es":"<b>550</b> d <b>11</b> h <span>· ~18 meses</span>"},"m_time_genre":{"fr":"Temps par genre","en":"Time by genre","de":"Zeit nach Genre","es":"Tiempo por género"},"g_drama":{"fr":"Drame","en":"Drama","de":"Drama","es":"Drama"},"g_crime":{"fr":"Crime","en":"Crime","de":"Krimi","es":"Crimen"},"g_comedy":{"fr":"Comédie","en":"Comedy","de":"Komödie","es":"Comedia"},"g_action":{"fr":"Action","en":"Action","de":"Action","es":"Acción"},"m_myshows":{"fr":"Mes séries","en":"My shows","de":"Meine Serien","es":"Mis series"},"c_watching":{"fr":"En cours","en":"Watching","de":"Am Schauen","es":"En curso"},"c_uptodate":{"fr":"À jour","en":"Up to date","de":"Aktuell","es":"Al día"},"c_tostart":{"fr":"À commencer","en":"To start","de":"Geplant","es":"Por empezar"},"m_upnext_label":{"fr":"À VOIR ENSUITE","en":"UP NEXT","de":"ALS NÄCHSTES","es":"A CONTINUACIÓN"},"m_upnext_sub":{"fr":"S02E05 · Reprendre","en":"S02E05 · Resume","de":"S02E05 · Fortsetzen","es":"S02E05 · Retomar"},"m_float_sub":{"fr":"Nouvel épisode dispo ce soir","en":"New episode out tonight","de":"Neue Folge heute Abend","es":"Nuevo episodio esta noche"},"band_history":{"fr":"Reprend ton historique","en":"Brings your history","de":"Übernimmt deinen Verlauf","es":"Recupera tu historial"},"band_scrobble":{"fr":"Scrobble depuis","en":"Scrobbles from","de":"Scrobbelt von","es":"Scrobble desde"},"band_meta":{"fr":"Métadonnées","en":"Metadata","de":"Metadaten","es":"Metadatos"},"feat_eyebrow":{"fr":"Ce que ça fait pour toi","en":"What it does for you","de":"Was es für dich tut","es":"Lo que hace por ti"},"feat_h2":{"fr":"Le suivi sans la corvée du suivi.","en":"Tracking without the chore of tracking.","de":"Verfolgen ohne den Aufwand.","es":"Seguir sin el rollo de seguir."},"feat_sub":{"fr":"Tu regardes, PopcornLog note. Les statuts se déduisent seuls, les stats se remplissent toutes seules.","en":"You watch, PopcornLog logs. Statuses figure themselves out, stats fill themselves in.","de":"Du schaust, PopcornLog notiert. Status ergeben sich von selbst, Statistiken füllen sich automatisch.","es":"Tú ves, PopcornLog anota. Los estados se deducen solos, las estadísticas se llenan solas."},"f1_h":{"fr":"Suivi automatique","en":"Automatic tracking","de":"Automatisches Tracking","es":"Seguimiento automático"},"f1_p":{"fr":"« En cours », « À jour », « Terminée » : les statuts se déduisent de ce que tu coches. Zéro gestion manuelle.","en":"\"Watching\", \"Up to date\", \"Completed\": statuses are inferred from what you check off. Zero manual work.","de":"„Am Schauen“, „Aktuell“, „Abgeschlossen“: Status ergeben sich aus dem, was du abhakst. Kein manueller Aufwand.","es":"«En curso», «Al día», «Terminada»: los estados se deducen de lo que marcas. Cero gestión manual."},"f2_h":{"fr":"Calendrier des diffusions","en":"Airing calendar","de":"Ausstrahlungskalender","es":"Calendario de emisión"},"f2_p":{"fr":"Sache toujours quel épisode arrive, et quand. Rappels locaux le jour de la diffusion.","en":"Always know which episode is coming, and when. Local reminders on airing day.","de":"Wisse immer, welche Folge wann kommt. Lokale Erinnerungen am Ausstrahlungstag.","es":"Sabe siempre qué episodio llega y cuándo. Recordatorios locales el día de emisión."},"f3_h":{"fr":"Bilan & statistiques","en":"Stats & insights","de":"Rückblick & Statistiken","es":"Resumen y estadísticas"},"f3_p":{"fr":"Temps d'écran, temps par genre, records, heatmap annuelle de ton activité. Ta vie de spectateur, en chiffres.","en":"Screen time, time by genre, records, a yearly heatmap of your activity. Your viewing life, in numbers.","de":"Bildschirmzeit, Zeit nach Genre, Rekorde, jährliche Heatmap deiner Aktivität. Dein Zuschauerleben in Zahlen.","es":"Tiempo de pantalla, tiempo por género, récords, mapa de calor anual de tu actividad. Tu vida de espectador, en cifras."},"f4_h":{"fr":"Scrobbling média","en":"Media scrobbling","de":"Media-Scrobbling","es":"Scrobbling multimedia"},"f4_p":{"fr":"Plex, Jellyfin, Kodi : tout ce que tu termines sur ton serveur est marqué vu ici, automatiquement.","en":"Plex, Jellyfin, Kodi: anything you finish on your server is marked watched here, automatically.","de":"Plex, Jellyfin, Kodi: Alles, was du auf deinem Server zu Ende schaust, wird hier automatisch als gesehen markiert.","es":"Plex, Jellyfin, Kodi: todo lo que terminas en tu servidor se marca como visto aquí, automáticamente."},"f5_h":{"fr":"Import en un clic","en":"One-click import","de":"Import mit einem Klick","es":"Importación con un clic"},"f5_p":{"fr":"Ton historique TV Time et Netflix repris intégralement, retrouvé sur TMDB, sans une seule ressaisie.","en":"Your entire TV Time and Netflix history, brought over and matched on TMDB, without retyping a thing.","de":"Dein gesamter TV-Time- und Netflix-Verlauf, übernommen und über TMDB abgeglichen – ohne alles neu einzutippen.","es":"Todo tu historial de TV Time y Netflix, importado y emparejado en TMDB, sin volver a escribir nada."},"f6_h":{"fr":"Partout, synchronisé","en":"Synced everywhere","de":"Überall synchron","es":"Sincronizado en todas partes"},"f6_p":{"fr":"Android et web : la même bibliothèque, la même progression, en temps réel sur tous tes écrans.","en":"Android and web: the same library, the same progress, in real time on all your screens.","de":"Android und Web: dieselbe Bibliothek, derselbe Fortschritt, in Echtzeit auf allen Bildschirmen.","es":"Android y web: la misma biblioteca, el mismo progreso, en tiempo real en todas tus pantallas."},"price_eyebrow":{"fr":"Tarifs","en":"Pricing","de":"Preise","es":"Precios"},"price_h2":{"fr":"Généreux gratuitement. Redoutable en Pro.","en":"Generous for free. Formidable in Pro.","de":"Großzügig gratis. Stark in Pro.","es":"Generoso gratis. Formidable en Pro."},"price_sub":{"fr":"Le suivi complet est gratuit, pour toujours. Pro débloque la couche analytique et les intégrations.","en":"Full tracking is free, forever. Pro unlocks the analytics layer and the integrations.","de":"Vollständiges Tracking ist für immer gratis. Pro schaltet Analysen und Integrationen frei.","es":"El seguimiento completo es gratis, para siempre. Pro desbloquea las analíticas y las integraciones."},"price_free_tag":{"fr":"Gratuit","en":"Free","de":"Gratis","es":"Gratis"},"price_free_desc":{"fr":"Tout l'essentiel du suivi.","en":"Everything essential to tracking.","de":"Alles Wesentliche zum Tracken.","es":"Todo lo esencial del seguimiento."},"pf1":{"fr":"Séries & films, statuts auto","en":"Shows & movies, auto statuses","de":"Serien & Filme, Auto-Status","es":"Series y películas, estados auto"},"pf2":{"fr":"Calendrier & notifications","en":"Calendar & notifications","de":"Kalender & Benachrichtigungen","es":"Calendario y notificaciones"},"pf3":{"fr":"Notes & où regarder","en":"Ratings & where to watch","de":"Bewertungen & wo zu sehen","es":"Valoraciones y dónde ver"},"pf4":{"fr":"Import TV Time + Netflix","en":"Import TV Time + Netflix","de":"Import TV Time + Netflix","es":"Importa TV Time + Netflix"},"price_pro_note":{"fr":"Sans engagement, résiliable à tout moment","en":"No commitment, cancel anytime","de":"Ohne Bindung, jederzeit kündbar","es":"Sin compromiso, cancela cuando quieras"},"plan_month":{"fr":"Mensuel","en":"Monthly","de":"Monatlich","es":"Mensual"},"plan_month_u":{"fr":"/ mois","en":"/ month","de":"/ Monat","es":"/ mes"},"plan_badge":{"fr":"LE + POPULAIRE","en":"MOST POPULAR","de":"AM BELIEBTESTEN","es":"EL MÁS POPULAR"},"plan_year":{"fr":"Annuel","en":"Yearly","de":"Jährlich","es":"Anual"},"plan_year_u":{"fr":"/ an · −30 %","en":"/ year · −30%","de":"/ Jahr · −30 %","es":"/ año · −30 %"},"plan_life":{"fr":"À vie","en":"Lifetime","de":"Einmalig","es":"De por vida"},"plan_life_u":{"fr":"une fois","en":"one-time","de":"einmalig","es":"pago único"},"pp1":{"fr":"Statistiques avancées","en":"Advanced stats","de":"Erweiterte Statistiken","es":"Estadísticas avanzadas"},"pp2":{"fr":"Historique + heatmap","en":"History + heatmap","de":"Verlauf + Heatmap","es":"Historial + mapa de calor"},"pp3":{"fr":"Scrobbling Plex · Jellyfin · Kodi","en":"Scrobbling Plex · Jellyfin · Kodi","de":"Scrobbling Plex · Jellyfin · Kodi","es":"Scrobbling Plex · Jellyfin · Kodi"},"pp4":{"fr":"Listes personnalisées","en":"Custom lists","de":"Eigene Listen","es":"Listas personalizadas"},"pp5":{"fr":"Bandes-annonces & thèmes","en":"Trailers & themes","de":"Trailer & Themes","es":"Tráileres y temas"},"pp6":{"fr":"Sauvegarde & export .ics","en":"Backup & .ics export","de":"Backup & .ics-Export","es":"Copia de seguridad y exportación .ics"},"price_cta":{"fr":"Commencer gratuitement","en":"Start for free","de":"Kostenlos starten","es":"Empezar gratis"},"final_eyebrow":{"fr":"TV Time ferme. Ton historique, non.","en":"TV Time is closing. Your history isn't.","de":"TV Time schließt. Dein Verlauf nicht.","es":"TV Time cierra. Tu historial no."},"final_h2":{"fr":"Reprends là où tu t'es arrêté.","en":"Pick up right where you left off.","de":"Mach da weiter, wo du aufgehört hast.","es":"Retoma justo donde lo dejaste."},"final_sub":{"fr":"Importe tes années de visionnage et continue, sur un carnet qui t'appartient vraiment.","en":"Import your years of watching and keep going, in a logbook that's truly yours.","de":"Importiere deine Jahre voller Serien und mach weiter – in einem Tagebuch, das wirklich dir gehört.","es":"Importa tus años de visionado y continúa, en un diario que es de verdad tuyo."},"foot_privacy":{"fr":"Confidentialité","en":"Privacy","de":"Datenschutz","es":"Privacidad"},"foot_legal":{"fr":"Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. Disponibilités de streaming fournies par JustWatch. PopcornLog n'est affilié ni à TV&nbsp;Time, ni à Netflix, ni à Plex, Jellyfin ou Kodi — ces marques appartiennent à leurs propriétaires respectifs. © 2026 PopcornLog.","en":"This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability provided by JustWatch. PopcornLog is not affiliated with TV&nbsp;Time, Netflix, Plex, Jellyfin or Kodi — these trademarks belong to their respective owners. © 2026 PopcornLog.","de":"Dieses Produkt nutzt die TMDB-API, ist aber weder von TMDB unterstützt noch zertifiziert. Streaming-Verfügbarkeit bereitgestellt von JustWatch. PopcornLog steht in keiner Verbindung zu TV&nbsp;Time, Netflix, Plex, Jellyfin oder Kodi — diese Marken gehören ihren jeweiligen Eigentümern. © 2026 PopcornLog.","es":"Este producto usa la API de TMDB pero no cuenta con su aprobación ni certificación. Disponibilidad de streaming proporcionada por JustWatch. PopcornLog no está afiliado a TV&nbsp;Time, Netflix, Plex, Jellyfin ni Kodi — estas marcas pertenecen a sus respectivos propietarios. © 2026 PopcornLog."},"free_eyebrow":{"fr":"Gratuit","en":"Free","de":"Kostenlos","es":"Gratis"},"free_h2":{"fr":"Gratuit. Pour de vrai.","en":"Free. For real.","de":"Kostenlos. Wirklich.","es":"Gratis. De verdad."},"free_sub":{"fr":"Toutes les fonctionnalités, pour tout le monde. Pas de version Pro, pas d'abonnement, pas de pub. PopcornLog vit grâce à celles et ceux qui offrent un café.","en":"Every feature, for everyone. No Pro tier, no subscription, no ads. PopcornLog runs on the people who buy it a coffee.","de":"Alle Funktionen, für alle. Keine Pro-Version, kein Abo, keine Werbung. PopcornLog lebt von denen, die einen Kaffee spendieren.","es":"Todas las funciones, para todos. Sin versión Pro, sin suscripción, sin anuncios. PopcornLog vive gracias a quienes le invitan a un café."},"free_desc":{"fr":"Tout est inclus, sans limite.","en":"Everything included, no limits.","de":"Alles inklusive, ohne Limit.","es":"Todo incluido, sin límites."},"free_cta":{"fr":"M'offrir un café","en":"Buy me a coffee","de":"Spendier mir einen Kaffee","es":"Invítame a un café"},"free_note":{"fr":"Don libre et optionnel — il ne débloque rien, il aide juste à payer les serveurs.","en":"A free, optional tip — it unlocks nothing, it just helps pay for the servers.","de":"Ein freiwilliger Beitrag — er schaltet nichts frei, er hilft nur bei den Serverkosten.","es":"Una propina libre y opcional — no desbloquea nada, solo ayuda a pagar los servidores."},"nav_support":{"fr":"Soutenir","en":"Support","de":"Unterstützen","es":"Apoyar"},"closure_notice":{"fr":"PopcornLog fermera le 31 décembre 2026 à minuit (heure locale). Pense à exporter tes données depuis Paramètres → Sauvegarder mes données avant cette date.","en":"PopcornLog will close at midnight on December 31, 2026 (local time). Export your data from Settings → Back up my data before then.","de":"PopcornLog schließt am 31. Dezember 2026 um Mitternacht (Ortszeit). Exportiere deine Daten vorher unter Einstellungen → Meine Daten sichern.","es":"PopcornLog cerrará el 31 de diciembre de 2026 a medianoche (hora local). Exporta tus datos desde Ajustes → Guardar mis datos antes de esa fecha."}};
+T.closure_export={
+ fr:'Exporter mes données →',
+ en:'Export my data →',
+ de:'Meine Daten exportieren →',
+ es:'Exportar mis datos →'
+};
+var SUP=['fr','en','de','es'];
+function pick(){try{var s=localStorage.getItem('pl_lang');if(s&&SUP.indexOf(s)>=0)return s;}catch(e){}var n=(navigator.language||'en').slice(0,2).toLowerCase();return SUP.indexOf(n)>=0?n:'en';}
+function apply(l){document.documentElement.lang=l;
+ var a=document.querySelectorAll('[data-i18n]');for(var i=0;i<a.length;i++){var k=a[i].getAttribute('data-i18n');if(T[k]&&T[k][l]!=null)a[i].textContent=T[k][l];}
+ var h=document.querySelectorAll('[data-i18n-html]');for(var j=0;j<h.length;j++){var kk=h[j].getAttribute('data-i18n-html');if(T[kk]&&T[kk][l]!=null)h[j].innerHTML=T[kk][l];}
+ var sh=document.querySelectorAll('img[data-shot]');for(var q=0;q<sh.length;q++){sh[q].src='shots/'+l+'/'+sh[q].getAttribute('data-shot')+'.jpg';}
+ if(T.__title&&T.__title[l])document.title=T.__title[l];
+ var s=document.getElementById('langSel');if(s)s.value=l;
+ try{localStorage.setItem('pl_lang',l);}catch(e){}}
+var sel=document.getElementById('langSel');if(sel)sel.addEventListener('change',function(e){apply(e.target.value);});
+apply(pick());
+})();
+</script>
+
+</body>
+</html>

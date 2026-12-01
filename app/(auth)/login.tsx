@@ -1,4 +1,3 @@
-import { Link } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import {
   Alert,
@@ -36,7 +35,10 @@ export default function LoginScreen() {
       >
         <View className="w-full max-w-[420px] self-center gap-3">
           <Logo />
-          <Muted>Tes séries et films, épisode par épisode.</Muted>
+          <Muted>
+            Les inscriptions sont fermées. Les comptes existants peuvent toujours
+            se connecter.
+          </Muted>
           <View className="mt-6 gap-4">
             <Input
               placeholder="Email"
@@ -64,12 +66,6 @@ export default function LoginScreen() {
               loading={loading}
               disabled={!email || !password}
             />
-            <Link
-              href="/signup"
-              className="text-accent text-center mt-1 text-sm font-semibold"
-            >
-              Pas encore de compte ? Créer un compte
-            </Link>
           </View>
         </View>
       </KeyboardAvoidingView>
