@@ -15,6 +15,11 @@
 // Résolution par IDENTIFIANTS uniquement (tmdb direct, ou tvdb/imdb via
 // /find TMDB) — jamais par titre : pas de faux positifs.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import {
+  isServiceOpenFor,
+  SERVICE_CLOSED_BODY,
+  SERVICE_CLOSED_STATUS,
+} from '../_shared/closure.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -144,6 +149,11 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (!tokenRow) return json({ error: 'jeton inconnu' }, 401);
   const userId = tokenRow.user_id as string;
+  // Service fermé : plus de scrobble (hors compte exempté). Le trigger en base
+  // refuserait de toute façon l'écriture ; on répond proprement avant TMDB.
+  if (!(await isServiceOpenFor(admin, userId))) {
+    return json(SERVICE_CLOSED_BODY, SERVICE_CLOSED_STATUS);
+  }
 
   // Décodage du corps : Plex = multipart (champ payload), sinon JSON.
   let payload: Record<string, unknown>;

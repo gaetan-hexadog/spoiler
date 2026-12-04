@@ -8,6 +8,11 @@
 // Garde-fous : GET uniquement, chemin allowlisté (segments API v3 simples),
 // paramètres de requête filtrés.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import {
+  isServiceOpenFor,
+  SERVICE_CLOSED_BODY,
+  SERVICE_CLOSED_STATUS,
+} from '../_shared/closure.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -50,6 +55,10 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await admin.auth.getUser(jwt);
   if (userError || !userData.user) {
     return json({ error: 'non authentifié' }, 401);
+  }
+  // Service fermé : le quota TMDB n'est plus servi (hors compte exempté).
+  if (!(await isServiceOpenFor(admin, userData.user.id))) {
+    return json(SERVICE_CLOSED_BODY, SERVICE_CLOSED_STATUS);
   }
 
   const token = Deno.env.get('TMDB_TOKEN') ?? '';

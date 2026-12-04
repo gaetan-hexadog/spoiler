@@ -2,10 +2,9 @@ import { Platform } from 'react-native';
 import * as db from '@/lib/db';
 
 /**
- * Sauvegarde des données (Pro) — phase 1 : export JSON complet partagé via la
- * feuille de partage Android/iOS (l'utilisateur choisit Google Drive, Files…)
- * ou téléchargé sur web. Phase 2 (post-RevenueCat) : OAuth Google Drive +
- * sauvegarde automatique planifiée.
+ * Export des données, ouvert à tous les comptes (y compris après la fermeture
+ * du service) : JSON complet partagé via la feuille de partage Android/iOS
+ * (l'utilisateur choisit Google Drive, Files…) ou téléchargé sur web.
  */
 export interface BackupPayload {
   app: 'PopcornLog';
