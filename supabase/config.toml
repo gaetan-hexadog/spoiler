@@ -413,3 +413,20 @@ enabled = true
 # declarative_schema_path = "./database"
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+
+# Edge Functions : les quatre sont déployées SANS vérification JWT par la
+# passerelle (réglage constaté en production). `scrobble` reçoit des webhooks
+# sans JWT (jeton d'URL) ; les trois autres valident elles-mêmes le jeton de
+# l'utilisateur (auth.getUser). Sans ces sections, `supabase functions deploy`
+# réactiverait la vérification et casserait notamment les webhooks.
+[functions.scrobble]
+verify_jwt = false
+
+[functions.pair-device]
+verify_jwt = false
+
+[functions.tmdb-proxy]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

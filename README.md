@@ -84,6 +84,31 @@ values ('<uuid du compte propriétaire>', 'propriétaire');
 
 Ordre de déploiement : la migration d'abord, puis les Edge Functions.
 
+## Déploiement
+
+```bash
+# Base (projet Supabase kpgmctvwzactopfkbrpo)
+supabase link --project-ref kpgmctvwzactopfkbrpo
+supabase db push
+
+# Edge Functions (verify_jwt = false, cf. supabase/config.toml)
+supabase functions deploy scrobble pair-device tmdb-proxy
+
+# App web → Cloudflare Pages (popcornlog-app), avec les variables de prod EAS
+eas env:exec production 'npm run deploy:web'
+
+# Site vitrine → Cloudflare Pages (popcornlog-site)
+npx wrangler pages deploy site --project-name popcornlog-site --branch main
+
+# OTA (une fois par branche ; la version d'app.json fixe le runtime visé)
+eas update --branch production --environment production --message "…"
+eas update --branch preview --environment preview --message "…"
+```
+
+`npm run build:web` passe par `scripts/cf-pages-fix.mjs` : Cloudflare Pages
+ignore les dossiers `node_modules`, où Expo range polices d'icônes et images.
+Sans ce script, les icônes disparaissent en production.
+
 ## Import TV Time
 
 Avant la fermeture de TV Time, demande l'export de tes données
