@@ -91,7 +91,7 @@ Ordre de déploiement : la migration d'abord, puis les Edge Functions.
 supabase link --project-ref kpgmctvwzactopfkbrpo
 supabase db push
 
-# Edge Functions (verify_jwt = false, cf. supabase/config.toml)
+# Edge Functions (réglage verify_jwt par fonction dans supabase/config.toml)
 supabase functions deploy scrobble pair-device tmdb-proxy
 
 # App web → Cloudflare Pages (popcornlog-app), avec les variables de prod EAS

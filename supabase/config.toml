@@ -414,11 +414,14 @@ enabled = true
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
 
-# Edge Functions : les quatre sont déployées SANS vérification JWT par la
-# passerelle (réglage constaté en production). `scrobble` reçoit des webhooks
-# sans JWT (jeton d'URL) ; les trois autres valident elles-mêmes le jeton de
-# l'utilisateur (auth.getUser). Sans ces sections, `supabase functions deploy`
-# réactiverait la vérification et casserait notamment les webhooks.
+# Edge Functions : réglages alignés sur la production (`supabase functions
+# list`, 4 décembre 2026). `scrobble` reçoit des webhooks sans JWT (jeton
+# d'URL) : sans `verify_jwt = false`, un déploiement casserait les webhooks.
+# `pair-device` et `tmdb-proxy` valident elles-mêmes le jeton de l'utilisateur
+# (auth.getUser). `delete-account` garde la vérification par la passerelle.
+# Attention : api.popcornlog.tv est un proxy qui ajoute la clé publique aux
+# requêtes ; un appel sans authentification à travers lui ne dit donc rien du
+# réglage verify_jwt.
 [functions.scrobble]
 verify_jwt = false
 
@@ -429,4 +432,4 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.delete-account]
-verify_jwt = false
+verify_jwt = true
