@@ -62,6 +62,28 @@ fermeture, renseigne `EXPO_PUBLIC_OWNER_USER_ID` avec son UUID Supabase dans
 `.env.local` et dans chaque environnement EAS utilisé (`production` et
 `preview`) pour les builds ou mises à jour distribués.
 
+## Fermeture du service (1er janvier 2027)
+
+- **App** : `lib/closure.ts` porte la date (00h00, heure locale de l'appareil) ;
+  `components/ClosureNotice.tsx` affiche le rappel puis la modale bloquante
+  (export, déconnexion et suppression du compte restent possibles).
+- **Base** : la migration `20261204100000_service_closure.sql` refuse toute
+  insertion ou modification après le 1er janvier 12:00 UTC (minuit dans le
+  dernier fuseau). Lecture et suppression restent ouvertes.
+- **Edge Functions** : `scrobble`, `pair-device` et `tmdb-proxy` répondent 410
+  après la fermeture (`supabase/functions/_shared/closure.ts`).
+
+Le compte propriétaire est exempté à deux endroits, à garder alignés :
+`EXPO_PUBLIC_OWNER_USER_ID` côté app, et une ligne dans
+`public.closure_exemptions` côté base, à insérer une fois après la migration :
+
+```sql
+insert into public.closure_exemptions (user_id, note)
+values ('<uuid du compte propriétaire>', 'propriétaire');
+```
+
+Ordre de déploiement : la migration d'abord, puis les Edge Functions.
+
 ## Import TV Time
 
 Avant la fermeture de TV Time, demande l'export de tes données

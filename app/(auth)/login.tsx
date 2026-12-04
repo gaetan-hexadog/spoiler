@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Logo } from '@/components/Logo';
 import { Button, Input, Muted, Screen } from '@/components/ui';
+import { useServiceClosed } from '@/lib/closure';
 import { supabase } from '@/lib/supabase';
 
 export default function LoginScreen() {
@@ -15,6 +16,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const passwordRef = useRef<TextInput>(null);
+  const closed = useServiceClosed();
 
   async function signIn() {
     if (!email || !password || loading) return;
@@ -36,8 +38,9 @@ export default function LoginScreen() {
         <View className="w-full max-w-[420px] self-center gap-3">
           <Logo />
           <Muted>
-            Les inscriptions sont fermées. Les comptes existants peuvent toujours
-            se connecter.
+            {closed
+              ? 'PopcornLog a fermé. Connecte-toi pour exporter tes données ou supprimer ton compte.'
+              : 'Les inscriptions sont fermées. Les comptes existants peuvent toujours se connecter.'}
           </Muted>
           <View className="mt-6 gap-4">
             <Input

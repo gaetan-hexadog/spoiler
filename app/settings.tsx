@@ -25,6 +25,7 @@ import {
   getAccentThemeKey,
   setAccentTheme,
 } from '@/lib/accentThemes';
+import { deleteAccount } from '@/lib/account';
 import { exportBackup } from '@/lib/backup';
 import { usePersistedState } from '@/hooks/usePersistedState';
 import {
@@ -192,19 +193,15 @@ export default function SettingsScreen() {
           variant: 'danger',
           onPress: async () => {
             setDeleting(true);
-            const { error } = await supabase.functions.invoke(
-              'delete-account',
-              { method: 'POST' }
-            );
-            if (error) {
+            try {
+              await deleteAccount();
+            } catch (error) {
               setDeleting(false);
               Alert.alert(
                 'Suppression impossible',
-                error.message ?? 'Réessaie plus tard.'
+                error instanceof Error ? error.message : 'Réessaie plus tard.'
               );
-              return;
             }
-            await supabase.auth.signOut();
           },
         },
       ],

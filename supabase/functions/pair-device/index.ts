@@ -3,6 +3,11 @@
 // unique pour l'utilisateur et on le dépose dans device_links — l'appareil
 // l'échangera contre sa propre session Supabase.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import {
+  isServiceOpenFor,
+  SERVICE_CLOSED_BODY,
+  SERVICE_CLOSED_STATUS,
+} from '../_shared/closure.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -22,6 +27,10 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await admin.auth.getUser(jwt);
   if (userError || !userData.user?.email) {
     return json({ error: 'non authentifié' }, 401);
+  }
+  // Service fermé : plus de nouvelle session d'appareil (hors compte exempté).
+  if (!(await isServiceOpenFor(admin, userData.user.id))) {
+    return json(SERVICE_CLOSED_BODY, SERVICE_CLOSED_STATUS);
   }
 
   const { code, tmdb_token } = await req.json().catch(() => ({}));
